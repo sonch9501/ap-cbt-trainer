@@ -96,8 +96,17 @@ web/
 Bug reports about differences from the real CBT screen are especially welcome.
 If this helps your exam prep, please leave a ⭐ so other candidates can find it.
 
-## Disclaimer
+## Disclaimer & copyright
 
-This is an unofficial, independent project and is **not affiliated with or endorsed by IPA** (Information-technology Promotion Agency, Japan).
-No IPA exam questions are included in this repository; the bundled sample questions are original.
-The screen is recreated from publicly available CBT guidance and may differ from the actual exam.
+This project is unofficial practice software intended to support study for the Applied Information Technology Engineer Examination. It is not authorized, supervised, or endorsed by the Information-technology Promotion Agency, Japan (IPA).
+
+This repository does not contain any IPA exam questions. For past exam questions you import yourself, please follow the terms of use set by IPA.
+
+This application does not guarantee a complete match with the actual exam environment.
+
+If we receive a notice of rights infringement, we will review it and correct or remove content as necessary.
+
+IPA's official terms for using past exam questions:
+https://www.ipa.go.jp/shiken/faq.html
+
+The bundled sample questions are original.
