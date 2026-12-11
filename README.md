@@ -2,102 +2,101 @@
 
 # AP CBT Trainer
 
-**Rehearse the real CBT exam screen before exam day.**
+**本番の CBT 画面に、試験当日より前に慣れておく。**
 
-A browser-based practice simulator that recreates the computer-based testing (CBT) interface of Japan's<br>
-**Applied Information Technology Engineer Examination (応用情報技術者試験) — Part B**.<br>
-Load the official question PDFs and practice with the same timer, markers, memo, and calculator you'll use on the day.
+**応用情報技術者試験 科目B** の CBT（コンピュータ試験）画面をブラウザで再現した練習用シミュレーターです。<br>
+IPA 公開の問題冊子 PDF を取り込んで、本番と同じタイマー・マーカー・メモ・電卓で演習できます。
 
-[English](README.md) · [日本語](README.ja.md)
+[日本語](README.md) · [English](README.en.md)
 
 ![No install](https://img.shields.io/badge/install-none-brightgreen)
 ![Vanilla JS](https://img.shields.io/badge/vanilla-JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Offline](https://img.shields.io/badge/works-offline-blue)
 ![Data](https://img.shields.io/badge/data-stays%20in%20your%20browser-555)
 
-<img src="docs/assets/exam.png" alt="Exam screen with marker, answer panel and calculator" width="900">
+<img src="docs/assets/exam.png" alt="マーカー・解答欄・電卓を表示した試験画面" width="900">
 
 </div>
 
 ---
 
-## Why?
+## なぜ必要？
 
-Since the exam moved to CBT, **you don't just answer questions — you operate a UI under time pressure.**
-Highlighting text, jumping between questions, flagging items for review, using an on-screen calculator,
-and typing written answers with character limits all cost time if you meet them for the first time on exam day.
+CBT 方式になってから、**問題を解くだけでなく、時間に追われながら画面を操作する** 試験になりました。
+問題文に線を引く、問題を行き来する、「後で見直す」を付ける、画面上の電卓を使う、字数制限つきの記述を入力する——
+どれも当日はじめて触ると、それだけで時間を失います。
 
-Paper past-exam PDFs don't train that. **AP CBT Trainer does.**
+紙の過去問 PDF ではこの操作は練習できません。**AP CBT Trainer なら練習できます。**
 
-## Features
+## 主な機能
 
-- 🖥️ **Faithful exam flow** — login → name check → input method → exam list → question selection (Q1 required + choose the rest) → exam → finish
-- ⏱️ **Countdown timer** with automatic finish, **exam mode** (official time & rules) and **practice mode** (pick any questions, set your own time)
-- 🖍️ **Markers** (red / blue / yellow, eraser, sizes) drawn directly on the question text
-- 🧮 **On-screen calculator**, 📝 **memo pad**, 🔍 zoom, ◐ **invert colors**
-- 🪟 **Question in a separate window**, **answer status** overview, **flag for review**
-- ✍️ All answer types — single choice, multiple choice, dropdowns, one-line & multi-line text with live character counter
-- 🚫 Optional **copy / paste / right-click lock** to match the real exam (use the on-screen Cut / Copy / Paste buttons)
-- 📄 **PDF import** — pick an official question booklet PDF; page ranges and answer fields are auto-detected, then fine-tuned in an editor
-- 💾 Saved in your browser (IndexedDB). Export / import question sets as JSON
-- 🧪 Includes an **original sample exam** so you can try every control immediately
+- 🖥️ **本番どおりの流れ** — ログイン → 氏名確認 → 文字入力方式 → 試験一覧 → 問題選択（問1必須＋選択） → 試験 → 終了
+- ⏱️ **残り時間タイマー**（時間切れで自動終了）。**本番モード**（規定の時間・選択ルール）と **演習モード**（問題を自由に選び、時間も指定）
+- 🖍️ 問題文に直接引ける **マーカー**（赤・青・黄、消しゴム、太さ）
+- 🧮 **電卓**、📝 **メモ**、🔍 拡大縮小、◐ **白黒反転**
+- 🪟 **問題（別画面）**、**解答状況** 一覧、**後で見直す**
+- ✍️ 選択ボタン・複数選択・プルダウン・1行／複数行記述（文字数カウンター付き）など全解答形式
+- 🚫 本番と同じ **キーボードでのコピー・貼り付け・右クリック禁止**（設定で解除可。画面上のカット／コピー／ペーストを使用）
+- 📄 **PDF 取り込み** — 問題冊子 PDF を選ぶと、問題のページ範囲と解答欄を自動推定。編集画面で微調整
+- 💾 ブラウザ（IndexedDB）に保存。問題セットは JSON で書き出し・取り込み
+- 🧪 **オリジナルのサンプル問題** 付きで、すぐに全機能を試せる
 
-| Question selection | Exam screen |
+| 問題選択 | 試験画面 |
 |---|---|
-| <img src="docs/assets/select.png" alt="Question selection dialog"> | <img src="docs/assets/exam.png" alt="Exam screen"> |
+| <img src="docs/assets/select.png" alt="問題選択ダイアログ"> | <img src="docs/assets/exam.png" alt="試験画面"> |
 
-## Quick start
+## クイックスタート
 
-No build step, no dependencies. You only need a local web server (ES modules don't run from `file://`).
+ビルド不要・依存なし。ローカルの Web サーバーだけあれば動きます（ES Modules のため `file://` では開けません）。
 
 ```bash
 git clone https://github.com/sonch9501/ap-cbt-trainer.git
 cd ap-cbt-trainer/web
 python3 -m http.server 8770
-# open http://127.0.0.1:8770
+# http://127.0.0.1:8770 を開く
 ```
 
-On macOS you can simply double-click **`起動.command`** ("Start").
+Mac なら **`起動.command`** をダブルクリックするだけです。
 
-Any user ID / password works on the login screen — it's there only to rehearse the flow.
+ログイン画面のユーザID・パスワードは任意の値で入れます（流れを練習するためのものです）。
 
-## Using official past exams
+## 過去問で練習する
 
-1. Download a Part B (科目B / 午後) question booklet PDF from the [IPA website](https://www.ipa.go.jp/shiken/mondai-kaiotu/index.html).
-2. **Question sets → Create from PDF**, select the file.
-3. Check the detected questions and answer fields in the editor, then save.
+1. [IPA のサイト](https://www.ipa.go.jp/shiken/mondai-kaiotu/index.html) から科目B（午後）の問題冊子 PDF をダウンロード
+2. **問題セット管理 →「PDFから問題セットを作成」** でファイルを選ぶ
+3. 編集画面で、推定された問題と解答欄を確認して保存
 
-PDFs are rendered locally with [PDF.js](https://mozilla.github.io/pdf.js/) — nothing is uploaded anywhere.
+PDF は [PDF.js](https://mozilla.github.io/pdf.js/) で手元で表示します。どこにもアップロードされません。
 
-## Design choices
+## 設計方針
 
-- **No scoring, by design.** The goal is to master the operation and time allocation. After finishing you see which questions you answered, time used, and how many answer fields you filled.
-- **Zero dependencies** apart from a vendored PDF.js (4.10.38). Plain HTML / CSS / JavaScript modules.
+- **採点機能はあえて無し。** 目的は操作と時間配分に慣れること。終了画面には、解答した問題・使用時間・入力済みの解答欄数を表示します。
+- **依存ゼロ**（同梱の PDF.js 4.10.38 のみ）。素の HTML / CSS / JavaScript モジュールです。
 
-## Project structure
+## ファイル構成
 
 ```text
 web/
 ├── index.html
 ├── css/app.css
 └── js/
-    ├── app.js       # screens: login, exam list, settings
-    ├── exam.js      # exam screen: timer, markers, calculator, memo, answers
-    ├── editor.js    # question-set editor
-    ├── parser.js    # PDF → questions / answer fields detection
-    ├── pdf.js       # PDF.js wrapper
-    ├── store.js     # IndexedDB storage
-    ├── widgets.js   # answer field components
-    └── sample.js    # original sample questions
+    ├── app.js       # 画面遷移：ログイン・試験一覧・設定
+    ├── exam.js      # 試験画面：タイマー・マーカー・電卓・メモ・解答
+    ├── editor.js    # 問題セットの編集
+    ├── parser.js    # PDF → 問題・解答欄の推定
+    ├── pdf.js       # PDF.js ラッパー
+    ├── store.js     # IndexedDB 保存
+    ├── widgets.js   # 解答欄の部品
+    └── sample.js    # オリジナルのサンプル問題
 ```
 
-## Contributing
+## コントリビュート
 
-Bug reports about differences from the real CBT screen are especially welcome.
-If this helps your exam prep, please leave a ⭐ so other candidates can find it.
+本番の CBT 画面との違いの報告は特に歓迎です。
+試験対策の役に立ったら ⭐ をお願いします。ほかの受験者にも届きやすくなります。
 
-## Disclaimer
+## 免責事項
 
-This is an unofficial, independent project and is **not affiliated with or endorsed by IPA** (Information-technology Promotion Agency, Japan).
-No IPA exam questions are included in this repository; the bundled sample questions are original.
-The screen is recreated from publicly available CBT guidance and may differ from the actual exam.
+本プロジェクトは個人による非公式のものであり、**IPA（独立行政法人情報処理推進機構）とは一切関係ありません**。
+このリポジトリに IPA の試験問題は含まれていません。同梱のサンプル問題はオリジナルです。
+画面は公開されている CBT の案内をもとに再現したもので、実際の試験と異なる場合があります。
